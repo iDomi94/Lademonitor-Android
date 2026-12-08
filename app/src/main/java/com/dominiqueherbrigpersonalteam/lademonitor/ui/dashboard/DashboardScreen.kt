@@ -56,6 +56,9 @@ import com.dominiqueherbrigpersonalteam.lademonitor.data.model.ProviderStat
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.RangeEstimate
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.StatsSummary
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.TemperatureStats
+import com.dominiqueherbrigpersonalteam.lademonitor.data.model.ChargingCurveProfile
+import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.ServerCapabilities
+import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.ServerFeature
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.VehicleCostSummary
 import com.dominiqueherbrigpersonalteam.lademonitor.data.remote.ApiClient
 import com.dominiqueherbrigpersonalteam.lademonitor.data.repo.AppRepository
@@ -91,6 +94,9 @@ fun DashboardScreen(onOpenReminders: (String) -> Unit = {}, onOpenRangeCalculato
     var stats by remember { mutableStateOf<StatsSummary?>(null) }
     // Nur im Server-Modus gefuellt — siehe TemperatureSection.
     var temperature by remember { mutableStateOf<TemperatureStats?>(null) }
+    // Ladekurve nach Akkustand (Server ab 0.60.0), nur im Server-Modus. curveLocked: Server zu alt.
+    var curveProfile by remember { mutableStateOf<ChargingCurveProfile?>(null) }
+    var curveLocked by remember { mutableStateOf(false) }
     // Bald faellige/ueberfaellige Erinnerungen aller Fahrzeuge - bewusst ohne Zeitraumfilter.
     var dueReminders by remember { mutableStateOf<List<LocalReminderCalculator.Evaluated>>(emptyList()) }
     // Laufende Ladevorgaenge ("Lädt gerade") - nur im Server-Modus, folgt keinem Filter.
@@ -138,6 +144,16 @@ fun DashboardScreen(onOpenReminders: (String) -> Unit = {}, onOpenRangeCalculato
         } else {
             null
         }
+        // Ladekurve: auf einem aelteren Server steht der Abschnitt mit Hinweis da; ein Fehler
+        // oder noch keine Ladung mit Kurve blendet ihn aus (Handeintraege, BMW: kein leerer Kasten).
+        if (AppSettings.appMode.value == AppMode.SERVER) {
+            curveLocked = !ServerCapabilities.supports(ServerFeature.CHARGING_CURVE)
+            curveProfile = if (curveLocked) null else
+                runCatching { ApiClient.fetchChargingCurveProfile() }.getOrNull()?.takeUnless { it.isEmpty }
+        } else {
+            curveLocked = false
+            curveProfile = null
+        }
         isLoading = false
     }
 
@@ -159,7 +175,10 @@ fun DashboardScreen(onOpenReminders: (String) -> Unit = {}, onOpenRangeCalculato
             when {
                 errorMessage != null && current == null ->
                     ErrorState(errorMessage!!, onRetry = { scope.launch { load() } })
-                current != null -> DashboardContent(current, temperature, dueReminders, activeCharging, onOpenReminders, onOpenRangeCalculator)
+                current != null -> DashboardContent(
+                    current, temperature, curveProfile, curveLocked,
+                    dueReminders, activeCharging, onOpenReminders, onOpenRangeCalculator
+                )
                 isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
@@ -174,6 +193,8 @@ fun DashboardScreen(onOpenReminders: (String) -> Unit = {}, onOpenRangeCalculato
 private fun DashboardContent(
     stats: StatsSummary,
     temperature: TemperatureStats?,
+    curveProfile: ChargingCurveProfile?,
+    curveLocked: Boolean,
     dueReminders: List<LocalReminderCalculator.Evaluated>,
     activeCharging: List<ActiveCharging>,
     onOpenReminders: (String) -> Unit,
@@ -299,6 +320,17 @@ private fun DashboardContent(
         }
 
         if (temperature != null) TemperatureSection(temperature, onOpenRangeCalculator)
+
+        if (curveLocked) {
+            ChargingCurveProfileSection(
+                profile = null,
+                unavailableHint = stringResource(
+                    R.string.server_feature_requires, ServerFeature.CHARGING_CURVE.minimumServerVersion
+                )
+            )
+        } else if (curveProfile != null) {
+            ChargingCurveProfileSection(profile = curveProfile, unavailableHint = null)
+        }
     }
 }
 

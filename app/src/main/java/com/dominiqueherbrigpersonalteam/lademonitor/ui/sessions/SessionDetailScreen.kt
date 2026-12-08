@@ -38,6 +38,11 @@ import com.dominiqueherbrigpersonalteam.lademonitor.R
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.ChargingLocation
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.DriveBreakdownModel
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.DriveBreakdownPoint
+import com.dominiqueherbrigpersonalteam.lademonitor.data.model.SessionChargeCurve
+import com.dominiqueherbrigpersonalteam.lademonitor.data.model.SessionSource
+import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.ServerCapabilities
+import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.ServerFeature
+import com.dominiqueherbrigpersonalteam.lademonitor.ui.dashboard.ChargeCurveCard
 import com.dominiqueherbrigpersonalteam.lademonitor.data.remote.ApiClient
 import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.AppMode
 import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.AppSettings
@@ -73,6 +78,18 @@ fun SessionDetailScreen(
     // null bei einem aelteren Server oder solange es zu wenige Fahrten mit Tempo gibt.
     var breakdown by remember { mutableStateOf<DriveBreakdownPoint?>(null) }
     var breakdownModel by remember { mutableStateOf<DriveBreakdownModel?>(null) }
+    // Ladekurve aus GET /api/sessions/{id}/curve (Server ab 0.60.0), nur im Server-Modus. Auf
+    // einem aelteren Server bei automatisch erfassten Vorgaengen ein Hinweis statt der Kurve.
+    var curve by remember { mutableStateOf<SessionChargeCurve?>(null) }
+    var curveLocked by remember { mutableStateOf(false) }
+    LaunchedEffect(session.id) {
+        if (AppSettings.appMode.value != AppMode.SERVER) return@LaunchedEffect
+        if (!ServerCapabilities.supports(ServerFeature.CHARGING_CURVE)) {
+            curveLocked = session.sourceValue == SessionSource.AUTOMATIC
+            return@LaunchedEffect
+        }
+        curve = runCatching { ApiClient.fetchSessionCurve(session.id) }.getOrNull()
+    }
     LaunchedEffect(session.id, session.avgSpeedKmh) {
         if (AppSettings.appMode.value != AppMode.SERVER || session.avgSpeedKmh == null) return@LaunchedEffect
         val stats = runCatching { ApiClient.fetchDriveBreakdown(session.vehicleId) }.getOrNull() ?: return@LaunchedEffect
@@ -186,6 +203,18 @@ fun SessionDetailScreen(
                 }
                 session.consumptionKwhPer100km?.let { LabeledRow(stringResource(R.string.session_detail_label_consumption), Fmt.n("%.1f kWh/100km", it)) }
                 session.avgSpeedKmh?.let { LabeledRow(stringResource(R.string.session_detail_label_avg_speed), Fmt.n("%.0f km/h", it)) }
+            }
+
+            curve?.let { ChargeCurveCard(it) }
+            if (curve == null && curveLocked) {
+                SectionCard {
+                    CardTitle(stringResource(R.string.curve_title))
+                    Text(
+                        stringResource(R.string.server_feature_requires, ServerFeature.CHARGING_CURVE.minimumServerVersion),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
             val part = breakdown

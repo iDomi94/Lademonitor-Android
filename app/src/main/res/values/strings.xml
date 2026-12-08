@@ -1171,4 +1171,23 @@
     <string name="heatmap_often">oft (%1$d×)</string>
     <string name="heatmap_none">Keine Ladebeginne</string>
     <string name="heatmap_hour_range">%1$02d–%2$02d Uhr</string>
+    <!-- Ladekurve (Server ab 0.60.0) -->
+    <string name="curve_title">Ladekurve</string>
+    <string name="curve_mode_time">Über die Zeit</string>
+    <string name="curve_mode_soc">Über den Akkustand</string>
+    <string name="curve_power">Leistung (kW)</string>
+    <string name="curve_soc" formatted="false">Akkustand (%)</string>
+    <string name="curve_minutes">Minuten seit Beginn</string>
+    <string name="curve_peak">Spitze %1$s kW</string>
+    <string name="curve_avg">Ø %1$s kW</string>
+    <string name="curve_points">%1$d Messpunkte aus %2$s</string>
+    <string name="curve_source_vwda">VW-Datenportal</string>
+    <string name="curve_sparse">Nur wenige Messpunkte: die Quelle meldet den Stand nur alle paar Minuten. Zwischen den Punkten ist die Linie geraten, die echte Spitze kann höher liegen.</string>
+    <string name="curve_soc_too_few">Für diese Ansicht fehlen Messpunkte mit Leistung und Akkustand.</string>
+    <string name="curve_profile_heading">Ladekurve nach Akkustand</string>
+    <string name="curve_profile_type_heading">%1$s · %2$d Ladungen</string>
+    <string name="curve_profile_legend_cloud">je Ladung und Prozent</string>
+    <string name="curve_profile_legend_trend">Mittel je %1$d %%</string>
+    <string name="curve_profile_learning">Noch zu wenige Ladungen für die Linie: eine Stufe erscheint ab %1$d Ladungen mit Messpunkten darin.</string>
+    <string name="curve_profile_help">Jede Ladung zählt je Stufe einmal. So sieht man, ab welchem Akkustand das Fahrzeug die Leistung drosselt. Der Zeitraumfilter wirkt hier nicht.</string>
 </resources>

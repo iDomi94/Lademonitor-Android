@@ -5,6 +5,8 @@ import com.dominiqueherbrigpersonalteam.lademonitor.R
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.AccountDeletePayload
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.AuthCredentials
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.AuthResponse
+import com.dominiqueherbrigpersonalteam.lademonitor.data.model.ChargingCurveProfile
+import com.dominiqueherbrigpersonalteam.lademonitor.data.model.SessionChargeCurve
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.AuthUser
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.ChargingLocation
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.ChargingSession
@@ -586,6 +588,24 @@ object ApiClient {
     /** Akku-Index und Ladeverluste je Fahrzeug (Server ab 0.28.0). Nur im Server-Modus. */
     suspend fun fetchBatteryStats(): BatteryStats =
         send("/api/stats/battery", type = BatteryStats::class.java)
+
+    /**
+     * Ladekurve eines Vorgangs (Server ab 0.60.0). `null`, wenn der Vorgang keine hat (404) - der
+     * Normalfall bei Handeintraegen und BMW.
+     */
+    suspend fun fetchSessionCurve(sessionId: String): SessionChargeCurve? =
+        try {
+            send("/api/sessions/$sessionId/curve", type = SessionChargeCurve::class.java)
+        } catch (e: ApiException.Server) {
+            if (e.statusCode == 404) null else throw e
+        }
+
+    /** Leistung ueber dem Akkustand aus allen Ladekurven (Server ab 0.60.0). */
+    suspend fun fetchChargingCurveProfile(vehicleId: String? = null): ChargingCurveProfile =
+        send(
+            "/api/stats/charging-curve" + (vehicleId?.let { "?vehicle_id=$it" } ?: ""),
+            type = ChargingCurveProfile::class.java
+        )
 
     /** Laufende Ladevorgaenge (Server ab 0.45.0), nur im Server-Modus - siehe [ActiveCharging]. */
     suspend fun fetchActiveSessions(): List<ActiveCharging> =

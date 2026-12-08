@@ -24,7 +24,10 @@ enum class ServerFeature(val minimumServerVersion: String) {
     ACTIVE_CHARGING_PRICE("0.55.0"),
 
     /** Gutschriften (Rabatt, Gutschein) und einmalige Betraege auf eine Ladung bzw. x Monate. */
-    PROVIDER_CREDIT("0.56.0")
+    PROVIDER_CREDIT("0.56.0"),
+
+    /** Ladekurve je Vorgang und Leistung ueber dem Akkustand. */
+    CHARGING_CURVE("0.60.0")
 }
 
 /**
