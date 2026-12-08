@@ -1155,4 +1155,19 @@
     <string name="onboarding_view">View introduction</string>
     <string name="settings_section_help">Help</string>
     <string name="settings_restart_onboarding">View introduction again</string>
+    <string name="tools_heatmap_title">When you charge</string>
+    <string name="tools_heatmap_subtitle">On which weekdays and at what times you usually start charging</string>
+    <string name="heatmap_span_year">Last 12 months</string>
+    <string name="heatmap_span_all">All</string>
+    <string name="heatmap_type_all">AC and DC</string>
+    <string name="heatmap_header">Charging start by weekday and hour</string>
+    <string name="heatmap_empty">There are no charging sessions with a time for this selection.</string>
+    <string name="heatmap_top">Most frequent</string>
+    <string name="heatmap_times">charged %1$d×</string>
+    <string name="heatmap_footer">%1$d charging starts. The darker a cell, the more often you started charging at that hour.</string>
+    <string name="heatmap_without_time">%1$d imported sessions without a time are not included.</string>
+    <string name="heatmap_rarely">rarely</string>
+    <string name="heatmap_often">often (%1$d×)</string>
+    <string name="heatmap_none">No charging starts</string>
+    <string name="heatmap_hour_range">%1$02d–%2$02d h</string>
 </resources>

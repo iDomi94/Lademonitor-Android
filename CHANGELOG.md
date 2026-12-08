@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16
+
+- **Neues Tool „Wann du lädst“**: ein Raster aus Wochentag und Uhrzeit zeigt,
+  wann du meistens mit dem Laden anfängst. Je dunkler ein Feld, desto öfter.
+  Filter für Zeitraum (letzte 12 Monate oder alles), AC/DC und Fahrzeug,
+  darunter die drei häufigsten Zeiten. Importierte Ladevorgänge ohne Uhrzeit
+  zählen nicht mit und werden genannt. Rechnet auf dem Gerät, auch im
+  Local-Only-Modus, und braucht keinen neueren Server.
+
 ## 1.15
 
 - **Gesamtkosten im Dashboard**: Gutschriften wie die THG-Quote wachsen

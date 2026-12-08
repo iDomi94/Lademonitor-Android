@@ -1156,4 +1156,19 @@
     <string name="onboarding_view">Einführung ansehen</string>
     <string name="settings_section_help">Hilfe</string>
     <string name="settings_restart_onboarding">Einführung erneut ansehen</string>
+    <string name="tools_heatmap_title">Wann du lädst</string>
+    <string name="tools_heatmap_subtitle">An welchen Wochentagen und zu welchen Uhrzeiten du meistens mit dem Laden anfängst</string>
+    <string name="heatmap_span_year">Letzte 12 Monate</string>
+    <string name="heatmap_span_all">Alles</string>
+    <string name="heatmap_type_all">AC und DC</string>
+    <string name="heatmap_header">Ladebeginn je Wochentag und Stunde</string>
+    <string name="heatmap_empty">Für diese Auswahl gibt es keine Ladevorgänge mit Uhrzeit.</string>
+    <string name="heatmap_top">Am häufigsten</string>
+    <string name="heatmap_times">%1$d× geladen</string>
+    <string name="heatmap_footer">%1$d Ladebeginne. Je dunkler ein Feld, desto öfter hast du zu dieser Stunde angefangen zu laden.</string>
+    <string name="heatmap_without_time">%1$d importierte Ladevorgänge ohne Uhrzeit sind nicht enthalten.</string>
+    <string name="heatmap_rarely">selten</string>
+    <string name="heatmap_often">oft (%1$d×)</string>
+    <string name="heatmap_none">Keine Ladebeginne</string>
+    <string name="heatmap_hour_range">%1$02d–%2$02d Uhr</string>
 </resources>
