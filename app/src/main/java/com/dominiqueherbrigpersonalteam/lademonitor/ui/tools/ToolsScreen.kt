@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.Euro
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -75,6 +76,10 @@ fun ToolsScreen(navController: NavController) {
                 // In beiden Modi: der Bericht rechnet immer lokal (LocalReimbursementCalculator).
                 ToolRow(Icons.AutoMirrored.Filled.ReceiptLong, R.string.tools_reimbursement_title, R.string.tools_reimbursement_subtitle) {
                     navController.navigate("tools/reimbursement")
+                }
+                // In beiden Modi: rechnet immer lokal (LocalChargingHeatmap).
+                ToolRow(Icons.Filled.Schedule, R.string.tools_heatmap_title, R.string.tools_heatmap_subtitle) {
+                    navController.navigate("tools/heatmap")
                 }
             }
         }

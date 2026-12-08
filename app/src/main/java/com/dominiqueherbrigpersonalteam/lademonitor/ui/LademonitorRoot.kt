@@ -59,6 +59,7 @@ import com.dominiqueherbrigpersonalteam.lademonitor.ui.settings.VehicleReminders
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.settings.VehiclePickerScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.settings.VehiclesSettingsScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.BatteryHealthScreen
+import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.ChargingHeatmapScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.CombustionComparisonScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.RangeCalculatorScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.ReimbursementScreen
@@ -263,6 +264,7 @@ private fun MainScaffold() {
             ) { entry -> RangeCalculatorScreen(navController, entry.arguments?.getString("vehicleId")) }
             composable("tools/reimbursement") { ReimbursementScreen(navController) }
             composable("tools/review") { ReviewScreen(navController) }
+            composable("tools/heatmap") { ChargingHeatmapScreen(navController) }
             composable(Tab.SETTINGS.route) { SettingsScreen(navController) }
             composable("settings/vehicles") { VehiclesSettingsScreen(navController) }
             composable(

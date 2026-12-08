@@ -123,6 +123,13 @@ plus a **server mode with bidirectional synchronization**.
   and AC/DC split and kWh per month. Vehicle filter as on the dashboard.
   Calculated locally using the same rules as the server, so it also works in
   local-only mode.
+- **When you charge** (Tools): charging starts as a grid of weekday and hour,
+  filterable by period, AC/DC and vehicle, plus the three most frequent times.
+  Calculated locally, so it also works in local-only mode.
+- **Charging curve** (server mode, Lademonitor-Server 0.60.0 or newer): power
+  per session over time or over battery level; on the dashboard the curve by
+  battery level from all charges as a scatter cloud with the mean per 5 %, AC
+  and DC separate.
 - **Comparison vehicle** (Settings): fuel type, consumption, price and grid mix
   for the savings in the review; the combustion comparison tool starts with
   these values and can save its own as the comparison vehicle. Syncs with

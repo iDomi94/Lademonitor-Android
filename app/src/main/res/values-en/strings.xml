@@ -1155,4 +1155,38 @@
     <string name="onboarding_view">View introduction</string>
     <string name="settings_section_help">Help</string>
     <string name="settings_restart_onboarding">View introduction again</string>
+    <string name="tools_heatmap_title">When you charge</string>
+    <string name="tools_heatmap_subtitle">On which weekdays and at what times you usually start charging</string>
+    <string name="heatmap_span_year">Last 12 months</string>
+    <string name="heatmap_span_all">All</string>
+    <string name="heatmap_type_all">AC and DC</string>
+    <string name="heatmap_header">Charging start by weekday and hour</string>
+    <string name="heatmap_empty">There are no charging sessions with a time for this selection.</string>
+    <string name="heatmap_top">Most frequent</string>
+    <string name="heatmap_times">charged %1$d×</string>
+    <string name="heatmap_footer">%1$d charging starts. The darker a cell, the more often you started charging at that hour.</string>
+    <string name="heatmap_without_time">%1$d imported sessions without a time are not included.</string>
+    <string name="heatmap_rarely">rarely</string>
+    <string name="heatmap_often">often (%1$d×)</string>
+    <string name="heatmap_none">No charging starts</string>
+    <string name="heatmap_hour_range">%1$02d–%2$02d h</string>
+    <!-- Charging curve (server 0.60.0+) -->
+    <string name="curve_title">Charging curve</string>
+    <string name="curve_mode_time">Over time</string>
+    <string name="curve_mode_soc">Over battery level</string>
+    <string name="curve_power">Power (kW)</string>
+    <string name="curve_soc" formatted="false">Battery level (%)</string>
+    <string name="curve_minutes">Minutes since start</string>
+    <string name="curve_peak">Peak %1$s kW</string>
+    <string name="curve_avg">Avg %1$s kW</string>
+    <string name="curve_points">%1$d data points from %2$s</string>
+    <string name="curve_source_vwda">VW data portal</string>
+    <string name="curve_sparse">Only a few data points: the source reports only every few minutes. Between the points the line is a guess, the real peak may be higher.</string>
+    <string name="curve_soc_too_few">This view needs data points with both power and battery level.</string>
+    <string name="curve_profile_heading">Charging curve by battery level</string>
+    <string name="curve_profile_type_heading">%1$s · %2$d charges</string>
+    <string name="curve_profile_legend_cloud">per charge and percent</string>
+    <string name="curve_profile_legend_trend">Mean per %1$d %%</string>
+    <string name="curve_profile_learning">Too few charges for the line yet: a step appears once %1$d charges have data points in it.</string>
+    <string name="curve_profile_help">Each charge counts once per step. This shows from which battery level the car throttles its power. The date filter does not apply here.</string>
 </resources>

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.16
+
+- **Neues Tool „Wann du lädst“**: ein Raster aus Wochentag und Uhrzeit zeigt,
+  wann du meistens mit dem Laden anfängst. Je dunkler ein Feld, desto öfter.
+  Filter für Zeitraum (letzte 12 Monate oder alles), AC/DC und Fahrzeug,
+  darunter die drei häufigsten Zeiten. Importierte Ladevorgänge ohne Uhrzeit
+  zählen nicht mit und werden genannt. Rechnet auf dem Gerät, auch im
+  Local-Only-Modus, und braucht keinen neueren Server.
+- **Ladekurve** (Server-Modus, ab Server 0.60.0): in der Detailansicht eines
+  Ladevorgangs steht die Ladeleistung, umschaltbar „Über die Zeit“ (mit dem
+  Akkustand als zweiter Linie) oder „Über den Akkustand“. Dazu Spitze, Ø und
+  woher die Messpunkte stammen.
+- **Dashboard: Ladekurve nach Akkustand**, DC und AC getrennt. Jeder Punkt ist
+  eine Ladung bei einem Prozent Akkustand, die Linie das Mittel je 5 %. Auf
+  einem älteren Server steht dort „Benötigt Server 0.60.0 oder neuer“.
+
 ## 1.15
 
 - **Gesamtkosten im Dashboard**: Gutschriften wie die THG-Quote wachsen

@@ -124,6 +124,12 @@ SwiftUI-App: ein **offline-fähiger lokaler Speicher** (Room) plus ein
   Verteilung Zuhause/Arbeit/unterwegs und AC/DC sowie kWh je Monat.
   Fahrzeugfilter wie im Dashboard. Rechnet lokal nach denselben Regeln wie der
   Server, also auch im Local-Only-Modus.
+- **Wann du lädst** (Tools): Ladebeginne als Raster aus Wochentag und Uhrzeit,
+  filterbar nach Zeitraum, AC/DC und Fahrzeug, dazu die drei häufigsten Zeiten.
+  Rechnet lokal, also auch im Local-Only-Modus.
+- **Ladekurve** (Server-Modus, ab Lademonitor-Server 0.60.0): Ladeleistung je
+  Vorgang über die Zeit oder über den Akkustand, im Dashboard die Kurve nach
+  Akkustand aus allen Ladungen als Punktwolke mit Mittel je 5 %, AC/DC getrennt.
 - **Vergleichsfahrzeug** (Einstellungen): Kraftstoff, Verbrauch, Preis und
   Strommix für die Ersparnis im Rückblick; das Verbrenner-Tool startet damit und
   kann seine Werte als Vergleichsfahrzeug speichern. Mit Server ab 0.36.0 wird
