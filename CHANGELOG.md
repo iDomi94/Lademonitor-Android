@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.17
+
+- **Neues Tool „Datenqualität“** ganz oben in Tools (Server-Modus, ab Server
+  0.59.0): zeigt wie die Web-Seite, warum Zahlen fehlen oder schief sein
+  könnten – fehlender oder rückwärts laufender km-Stand, fehlende kWh,
+  unplausible Werte (SoC gesunken, Verbrauch unter 8 oder über 40 kWh/100 km,
+  Preis über 1,50 €/kWh), mögliche Dubletten, hängende offene Vorgänge der
+  Quellen und fehlende Stammdaten.
+- Ein Tipp auf einen Fund öffnet den Ladevorgang. Dubletten lassen sich
+  zusammenführen („Diesen behalten“, mit Rückgängig), hängende Vorgänge
+  verwerfen, jede Prüfung als geprüft markieren. Auf einem älteren Server steht
+  dort „Benötigt Server 0.59.0 oder neuer“.
+
 ## 1.16
 
 - **Neues Tool „Wann du lädst“**: ein Raster aus Wochentag und Uhrzeit zeigt,

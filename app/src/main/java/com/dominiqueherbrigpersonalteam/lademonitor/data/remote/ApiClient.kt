@@ -1,7 +1,9 @@
 package com.dominiqueherbrigpersonalteam.lademonitor.data.remote
 
+import org.json.JSONObject
 import com.dominiqueherbrigpersonalteam.lademonitor.LademonitorApp
 import com.dominiqueherbrigpersonalteam.lademonitor.R
+import com.dominiqueherbrigpersonalteam.lademonitor.data.model.DataQualityReport
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.AccountDeletePayload
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.AuthCredentials
 import com.dominiqueherbrigpersonalteam.lademonitor.data.model.AuthResponse
@@ -605,6 +607,39 @@ object ApiClient {
         send(
             "/api/stats/charging-curve" + (vehicleId?.let { "?vehicle_id=$it" } ?: ""),
             type = ChargingCurveProfile::class.java
+        )
+
+    // MARK: - Datenqualitaet (Server ab 0.59.0)
+
+    suspend fun fetchDataQuality(): DataQualityReport =
+        send("/api/data-quality", type = DataQualityReport::class.java)
+
+    /** "Als geprüft markieren": merkt sich die aktuellen Funde einer Pruefung. */
+    suspend fun markDataQualityReviewed(check: String) =
+        sendNoContent("/api/data-quality/$check/review", "POST")
+
+    /** Hebt "geprüft" fuer eine Pruefung wieder auf. */
+    suspend fun unmarkDataQualityReviewed(check: String) =
+        sendNoContent("/api/data-quality/$check/review", "DELETE")
+
+    /**
+     * Fuehrt zwei Vorgaenge zusammen; [dropId] wird auf dem Server geloescht (Grabstein, der
+     * naechste Sync raeumt ihn auch lokal weg).
+     */
+    suspend fun mergeDuplicateSessions(keepId: String, dropId: String) =
+        sendNoContent(
+            "/api/data-quality/merge", "POST",
+            JSONObject(mapOf("keep_id" to keepId, "drop_id" to dropId)).toString()
+        )
+
+    suspend fun undoDataQualityMerge(id: String) =
+        sendNoContent("/api/data-quality/merge/$id/undo", "POST")
+
+    /** Verwirft den offenen Vorgang einer Quelle bzw. die HA-Startmeldung. */
+    suspend fun discardOpenSession(source: String, vehicleId: String) =
+        sendNoContent(
+            "/api/data-quality/discard-open", "POST",
+            JSONObject(mapOf("source" to source, "vehicle_id" to vehicleId)).toString()
         )
 
     /** Laufende Ladevorgaenge (Server ab 0.45.0), nur im Server-Modus - siehe [ActiveCharging]. */

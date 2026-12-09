@@ -27,7 +27,10 @@ enum class ServerFeature(val minimumServerVersion: String) {
     PROVIDER_CREDIT("0.56.0"),
 
     /** Ladekurve je Vorgang und Leistung ueber dem Akkustand. */
-    CHARGING_CURVE("0.60.0")
+    CHARGING_CURVE("0.60.0"),
+
+    /** Datenqualitaet (Pruefungen und Reparaturen). */
+    DATA_QUALITY("0.59.0")
 }
 
 /**
