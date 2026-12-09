@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.BatteryChargingFull
+import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Euro
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.LocalGasStation
@@ -35,6 +36,8 @@ import androidx.navigation.NavController
 import com.dominiqueherbrigpersonalteam.lademonitor.R
 import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.AppMode
 import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.AppSettings
+import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.ServerCapabilities
+import com.dominiqueherbrigpersonalteam.lademonitor.data.settings.ServerFeature
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.common.SectionCard
 
 /**
@@ -52,6 +55,21 @@ fun ToolsScreen(navController: NavController) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             SectionCard {
+                // Ganz oben (Wunsch des Nutzers 09.12.2026). Nur im Server-Modus - die Pruefungen
+                // rechnet allein der Server (data_quality.py). Auf einem aelteren Server sichtbar,
+                // aber gesperrt.
+                if (isServerMode) {
+                    if (ServerCapabilities.supports(ServerFeature.DATA_QUALITY)) {
+                        ToolRow(Icons.Filled.Checklist, R.string.tools_data_quality_title, R.string.tools_data_quality_subtitle) {
+                            navController.navigate("tools/data-quality")
+                        }
+                    } else {
+                        LockedToolRow(
+                            Icons.Filled.Checklist, R.string.tools_data_quality_title,
+                            stringResource(R.string.server_feature_requires, ServerFeature.DATA_QUALITY.minimumServerVersion)
+                        )
+                    }
+                }
                 ToolRow(Icons.Filled.Euro, R.string.tools_tariff_title, R.string.tools_tariff_subtitle) {
                     navController.navigate("tools/tariff")
                 }
@@ -103,5 +121,21 @@ private fun ToolRow(icon: ImageVector, title: Int, subtitle: Int, onClick: () ->
             )
         }
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Zeile eines Tools, das der Server noch nicht kann: sichtbar, aber gesperrt, mit Grund. */
+@Composable
+private fun LockedToolRow(icon: ImageVector, title: Int, hint: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Text(
+                stringResource(title),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }

@@ -60,6 +60,7 @@ import com.dominiqueherbrigpersonalteam.lademonitor.ui.settings.VehiclePickerScr
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.settings.VehiclesSettingsScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.BatteryHealthScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.ChargingHeatmapScreen
+import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.DataQualityScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.CombustionComparisonScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.RangeCalculatorScreen
 import com.dominiqueherbrigpersonalteam.lademonitor.ui.tools.ReimbursementScreen
@@ -256,6 +257,7 @@ private fun MainScaffold() {
                 "tools/tariff?providerId={providerId}",
                 arguments = listOf(navArgument("providerId") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) { entry -> TariffCalculatorScreen(navController, entry.arguments?.getString("providerId")) }
+            composable("tools/data-quality") { DataQualityScreen(navController) }
             composable("tools/combustion") { CombustionComparisonScreen(navController) }
             composable("tools/battery") { BatteryHealthScreen(navController) }
             composable(

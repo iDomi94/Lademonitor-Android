@@ -124,6 +124,10 @@ SwiftUI-App: ein **offline-fähiger lokaler Speicher** (Room) plus ein
   Verteilung Zuhause/Arbeit/unterwegs und AC/DC sowie kWh je Monat.
   Fahrzeugfilter wie im Dashboard. Rechnet lokal nach denselben Regeln wie der
   Server, also auch im Local-Only-Modus.
+- **Datenqualität** (Tools, ganz oben; Server-Modus, ab Lademonitor-Server
+  0.59.0): warum Zahlen fehlen oder schief sein könnten, wie die Web-Seite –
+  mit Öffnen des Vorgangs, Dubletten zusammenführen (samt Rückgängig), hängende
+  Vorgänge verwerfen und „Als geprüft markieren“
 - **Wann du lädst** (Tools): Ladebeginne als Raster aus Wochentag und Uhrzeit,
   filterbar nach Zeitraum, AC/DC und Fahrzeug, dazu die drei häufigsten Zeiten.
   Rechnet lokal, also auch im Local-Only-Modus.

@@ -123,6 +123,10 @@ plus a **server mode with bidirectional synchronization**.
   and AC/DC split and kWh per month. Vehicle filter as on the dashboard.
   Calculated locally using the same rules as the server, so it also works in
   local-only mode.
+- **Data quality** (Tools, at the top; server mode, Lademonitor-Server 0.59.0
+  or newer): why numbers are missing or look off, like the web page – with
+  opening the session, merging duplicates (with undo), discarding stuck
+  sessions and "Mark as checked"
 - **When you charge** (Tools): charging starts as a grid of weekday and hour,
   filterable by period, AC/DC and vehicle, plus the three most frequent times.
   Calculated locally, so it also works in local-only mode.
